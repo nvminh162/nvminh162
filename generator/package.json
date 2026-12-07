@@ -6,9 +6,10 @@
 		"#types": "./types/_.ts"
 	},
 	"scripts": {
-		"generate-readme": "./scripts/generate-readme.ts"
+		"generate-readme": "tsx scripts/generate-readme.ts"
 	},
 	"devDependencies": {
+		"@hyzyla/pdfium": "^2.1.13",
 		"@types/node": "^20.12.7",
 		"dprint": "^0.45.1",
 		"hasha": "^6.0.0",

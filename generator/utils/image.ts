@@ -11,9 +11,6 @@ export async function generateImagePieces(
 ) {
 	const generatedDirpath = path.join(monorepoDirpath, 'generated');
 
-	await fs.promises.rm(generatedDirpath, { recursive: true, force: true });
-	await fs.promises.mkdir(generatedDirpath, { recursive: true });
-
 	const lineHeight = 6;
 
 	let currentY = 0;
@@ -36,11 +33,7 @@ export async function generateImagePieces(
 		let currentX = 0;
 
 		for (const link of row.links) {
-			const { leftX, rightX, href: unparsedHref, imgSrc } = link;
-			const href = unparsedHref.replace(
-				'${LATEST_CONTENT_URL}',
-				'https://github.com/nvminh162/nvminh162/blob/main/generator/data/figma-exports/nvminh162-dark.png',
-			);
+			const { leftX, rightX, href, imgSrc } = link;
 
 			// If this image link is not directly next to the previous image link,
 			// we need to crop the image inbetween and create a non-link image
@@ -83,13 +76,12 @@ export async function generateImagePieces(
 
 	const imagePieces: ImagePiece[] = await Promise.all(
 		crops.map(async (crop) => {
-			const { href, ...dimensions } = crop;
+			const { href, imgSrc, ...dimensions } = crop;
 			const buffer = await image.clone().extract(dimensions).toFormat('png')
 				.toBuffer();
 			const bufferHash = await hash(buffer);
 			const filepath = path.join(
-				monorepoDirpath,
-				'generated',
+				generatedDirpath,
 				`${bufferHash}.png`,
 			);
 			await fs.promises.writeFile(filepath, buffer);
@@ -99,7 +91,7 @@ export async function generateImagePieces(
 				href,
 				width: dimensions.width,
 				height: dimensions.height,
-				imgSrc: crop.imgSrc,
+				imgSrc,
 			};
 		}),
 	);

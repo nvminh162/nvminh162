@@ -5,6 +5,9 @@ settings:
   excludeLinksFromLockfile: false
 
 devDependencies:
+  '@hyzyla/pdfium':
+    specifier: ^2.1.13
+    version: 2.1.13
   '@types/node':
     specifier: ^20.12.7
     version: 20.12.7
@@ -340,6 +343,10 @@ packages:
     requiresBuild: true
     dev: true
     optional: true
+
+  /@hyzyla/pdfium@2.1.13:
+    resolution: {integrity: sha512-4J+xMFJW6V+jktxor6Lsk/2YdPCpeY+Ga69J98uyNQwYESkAsUDxz8BeFU0ZbZJIJ+fK3J6bm61gmwWnUzVU1g==}
+    dev: true
 
   /@img/sharp-darwin-arm64@0.33.3:
     resolution: {integrity: sha512-FaNiGX1MrOuJ3hxuNzWgsT/mg5OHG/Izh59WW2mk1UwYHUwtfbhk5QNKYZgxf0pLOhx9ctGiGa2OykD71vOnSw==}

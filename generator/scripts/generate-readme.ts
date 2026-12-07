@@ -1,11 +1,14 @@
 #!/usr/bin/env tsx
 
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import ora from 'ora';
 import path from 'pathe';
 import sharp from 'sharp';
 import { generateImagePieces } from '../utils/image.ts';
 import { monorepoDirpath } from '../utils/paths.ts';
 import {
+	convertCvPdfToImages,
 	convertReadmeMdToImage,
 	generateReadmeMarkdownFile,
 } from '../utils/readme.ts';
@@ -28,6 +31,8 @@ if (!imageWidth || !imageHeight) {
 
 const spinner = ora('Generating README images...').start();
 
+await fs.promises.mkdir(path.join(monorepoDirpath, 'generated'), { recursive: true });
+
 const [
 	lightModeImagePieces,
 	darkModeImagePieces,
@@ -41,14 +46,30 @@ const [
 		convertReadmeMdToImage({ imageWidth, imageHeight, theme: 'dark' }),
 	]);
 
+const cvImageSrc = '${CV_PDF_SRC}';
+const [lightCvFrame, darkCvFrame] = [lightModeImagePieces, darkModeImagePieces].map(
+	(pieces) => pieces.find(({ imgSrc }) => imgSrc === cvImageSrc),
+);
+assert(lightCvFrame && darkCvFrame, 'About me needs a frame in both themes');
+assert(
+	lightCvFrame.width === darkCvFrame.width && lightCvFrame.height === darkCvFrame.height,
+	'About me frames must have the same size in both themes',
+);
+const cvImages = await convertCvPdfToImages(lightCvFrame);
+
 spinner.text = 'Generating README...';
 
 await generateReadmeMarkdownFile({
 	lightModeImagePieces,
 	darkModeImagePieces,
 	imageWidth,
-	lightModeReadmeMdImageFilepath,
-	darkModeReadmeMdImageFilepath,
+	imageOverrides: {
+		'${README_MD_SRC}': {
+			light: lightModeReadmeMdImageFilepath,
+			dark: darkModeReadmeMdImageFilepath,
+		},
+		[cvImageSrc]: cvImages,
+	},
 });
 
 spinner.succeed('README generated!');

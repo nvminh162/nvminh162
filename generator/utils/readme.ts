@@ -1,8 +1,9 @@
+import imageConfig from '#data/image-config.json';
 import type { ImagePiece } from '#types';
+import { PDFiumLibrary, type PDFiumDocument } from '@hyzyla/pdfium';
 import { hash } from 'hasha';
 import zip from 'just-zip-it';
 import fs from 'node:fs';
-import os from 'node:os';
 import { outdent } from 'outdent';
 import path from 'pathe';
 import sharp from 'sharp';
@@ -11,59 +12,45 @@ import { monorepoDirpath } from './paths.ts';
 import { convert2img } from 'mdimg';
 import { readmeHeader, readmeFooter } from './readmeContent.ts';
 
+const pagesUrl = 'https://nvminh162.github.io/nvminh162/generator/';
+
 export async function generateReadmeMarkdownFile({
 	imageWidth,
 	darkModeImagePieces,
 	lightModeImagePieces,
-	lightModeReadmeMdImageFilepath,
-	darkModeReadmeMdImageFilepath,
+	imageOverrides,
 }: {
 	imageWidth: number;
 	darkModeImagePieces: ImagePiece[];
 	lightModeImagePieces: ImagePiece[];
-	lightModeReadmeMdImageFilepath: string;
-	darkModeReadmeMdImageFilepath: string;
+	imageOverrides: Record<string, { light: string; dark: string }>;
 }) {
 	// We use GitHub pages to host our static images since it seems like that's more
 	// reliable compared to using `raw.githubusercontent.com` URLs.
-	const getImagePieceSrc = (
-		{ filepath, imgSrc, theme }: ImagePiece & { theme: 'light' | 'dark' },
-	) =>
-		`https://nvminh162.github.io/nvminh162/generator/generated/${
-			imgSrc === undefined ?
-				path.basename(filepath) :
-				imgSrc.replace(
-					'${README_MD_SRC}',
-					path.basename(
-						theme === 'light' ?
-							lightModeReadmeMdImageFilepath :
-							darkModeReadmeMdImageFilepath,
-					),
-				)
-		}`;
+	const getImagePieceSrc = ({ filepath, imgSrc }: ImagePiece, theme: 'light' | 'dark') => {
+		const override = imgSrc && imageOverrides[imgSrc]?.[theme];
+		const filename = override ? path.basename(override) : imgSrc ?? path.basename(filepath);
+		return `${pagesUrl}generated/${filename}`;
+	};
 
 	const getImgWidth = (width: number) => `${(width / imageWidth) * 100}%`;
+	const cvUrl = new URL(imageConfig.cvFilepath, pagesUrl).href;
 
 	const readme = readmeHeader + zip(lightModeImagePieces, darkModeImagePieces).map(
 		([lightModeImagePiece, darkModeImagePiece]) => {
 			const { href } = lightModeImagePiece;
 			const imgWidth = getImgWidth(lightModeImagePiece.width);
-			const lightModeImgSrc = getImagePieceSrc({
-				...lightModeImagePiece,
-				theme: 'light',
-			});
-			const darkModeImgSrc = getImagePieceSrc({
-				...darkModeImagePiece,
-				theme: 'dark',
-			});
+			const lightModeImgSrc = getImagePieceSrc(lightModeImagePiece, 'light');
+			const darkModeImgSrc = getImagePieceSrc(darkModeImagePiece, 'dark');
+			const alt = href === '${CV_PDF_URL}' ? ' alt="View full CV (PDF)"' : '';
 
 			const pictureHtml = outdent`
-				<picture><source media="(prefers-color-scheme: light)" srcset="${lightModeImgSrc}"><source media="(prefers-color-scheme: dark)" srcset="${darkModeImgSrc}"><img src="${lightModeImgSrc}" width="${imgWidth}" /></picture>
+				<picture><source media="(prefers-color-scheme: light)" srcset="${lightModeImgSrc}"><source media="(prefers-color-scheme: dark)" srcset="${darkModeImgSrc}"><img src="${lightModeImgSrc}" width="${imgWidth}"${alt} /></picture>
 			`;
 
 			const markdown = href === null ?
 				pictureHtml :
-				`<a href="${href}">${pictureHtml}</a>`;
+				`<a href="${href.replace('${CV_PDF_URL}', cvUrl)}">${pictureHtml}</a>`;
 
 			return markdown;
 		},
@@ -73,6 +60,34 @@ export async function generateReadmeMarkdownFile({
 		path.join(monorepoDirpath, '../readme.markdown'),
 		readme,
 	);
+}
+
+export async function convertCvPdfToImages({ width, height }: Pick<ImagePiece, 'width' | 'height'>) {
+	const pdf = await fs.promises.readFile(path.join(monorepoDirpath, imageConfig.cvFilepath));
+	const library = await PDFiumLibrary.init();
+	let document: PDFiumDocument | undefined;
+	try {
+		document = await library.loadDocument(pdf);
+		const { data, width: pageWidth, height: pageHeight } = await document.getPage(0).render({ scale: 2 });
+		const image = sharp(Buffer.from(data), { raw: { width: pageWidth, height: pageHeight, channels: 4 } });
+		// Render at 2× the Figma frame size so small CV text stays sharp.
+		const [light, dark] = await Promise.all((['light', 'dark'] as const).map(async (theme) => {
+			const background = theme === 'light' ? '#ffffff' : '#0c1117';
+			const border = theme === 'light' ? '#000000' : '#eeeeee';
+			const buffer = await image.clone()
+				.resize((width - 2) * 2, (height - 2) * 2, { fit: 'contain', background })
+				.extend({ top: 2, bottom: 2, left: 2, right: 2, background: border })
+				.png()
+				.toBuffer();
+			const filepath = path.join(monorepoDirpath, 'generated', `cv-${theme}.${await hash(buffer)}.png`);
+			await fs.promises.writeFile(filepath, buffer);
+			return filepath;
+		}));
+		return { light, dark };
+	} finally {
+		document?.destroy();
+		library.destroy();
+	}
 }
 
 export async function convertReadmeMdToImage({
@@ -86,7 +101,7 @@ export async function convertReadmeMdToImage({
 }) {
 	const img = await convert2img({
 		mdFile: path.join(monorepoDirpath, '../README.md'),
-		outputFilename: await os.tmpdir(),
+		encoding: 'blob',
 		width: imageWidth,
 		height: imageHeight,
 		cssTemplate: theme === 'light' ? 'github' : 'githubdark',

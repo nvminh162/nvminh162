@@ -16,6 +16,10 @@ If you want to copy the Chrome-style profile but just modify the text and images
 - [`./data/image-config.json`](./data/image-config.json): The configuration stored as a JSON file which specifies the sections of the image which open up a link when clicked
 - [`./scripts/generate-readme.ts`](./scripts/generate-readme.ts): The entrypoint to code which generates the `readme.markdown` file
 
+## Updating About me
+
+Replace the PDF at `cvFilepath` in [`./data/image-config.json`](./data/image-config.json), or update that path to point to a different PDF. Run the generator after editing. It uses the first page for the light and dark previews and links both to the full PDF. Keep the About me frame empty in both Figma exports so the generator can fill it.
+
 ## Figma:
 https://www.figma.com/design/mAhC9aWFjHdDYeIrQPLAFb/nvminh162?node-id=0-1&t=xzfYMIS53e8MQHTb-1
 
@@ -28,5 +32,7 @@ cd generator
 npm i
 ```
 ```
-npx tsx scripts/generate-readme.ts
+npm run generate-readme
 ```
+
+If Puppeteer reports that Chrome is missing, run `npx puppeteer browsers install chrome` from `generator`. To use an existing Chrome installation, set `PUPPETEER_EXECUTABLE_PATH` to its executable before running the generator.

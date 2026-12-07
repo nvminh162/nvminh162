@@ -1,4 +1,5 @@
 {
+    "cvFilepath": "data/figma-exports/Nguyen_Van_Minh_Backend_Developer_Intern.pdf",
     "rows": [{
             "bottomY": 39,
             "links": [{
@@ -100,7 +101,7 @@
                 {
                     "leftX": 540,
                     "rightX": 704,
-                    "href": "${LATEST_CONTENT_URL}"
+                    "href": "${CV_PDF_URL}"
                 }
             ]
         },
@@ -115,7 +116,8 @@
                 {
                     "leftX": 540,
                     "rightX": 704,
-                    "href": "${LATEST_CONTENT_URL}"
+                    "href": "${CV_PDF_URL}",
+                    "imgSrc": "${CV_PDF_SRC}"
                 }
             ]
         },
@@ -150,11 +152,6 @@
                     "leftX": 507,
                     "rightX": 549,
                     "href": "https://github.com/nvminh162?tab=repositories"
-                },
-                {
-                    "leftX": 549,
-                    "rightX": 704,
-                    "href": "${LATEST_CONTENT_URL}"
                 }
             ]
         }
