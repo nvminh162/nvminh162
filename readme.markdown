@@ -125,16 +125,11 @@
 
   </summary>
 
-  <div align="center">
-    <img src="https://leetcard.jacoblin.cool/nvminh162?theme=forest&font=Nova%20Square&ext=heatmap" title="leetcode"/>
-  </div>
   <table align="center">
     <tr border="none">
       <!-- Stats left -->
       <td width="50%" align="center">
-        </br>
         <img src="https://streak-stats.demolab.com?user=nvminh162&theme=dracula&hide_border=true&short_numbers=true&date_format=M%20j%5B%2C%20Y%5D" alt="GitHubStreak" title="activityContribution"/>
-        <img src="https://github-readme-stats.vercel.app/api?username=nvminh162&show_icons=true&theme=dracula" alt="Githubstat" title="GithubStat" height="192px"/>
       </td>
       <!-- Stats right -->
       <td width="50%" align="center">
@@ -142,10 +137,6 @@
       </td>
     </tr>
   </table>
-  <div align=center>
-    <img src="https://github-profile-trophy.vercel.app/?username=nvminh162&row=1&column=9&theme=dracula" title="trophyProfileGithub"/>
-    <img src="https://github-readme-activity-graph.vercel.app/graph?username=nvminh162&theme=dracula" alt="activityContribution" title="activityContribution"/>
-  </div>
 </details>
 
 <details>
