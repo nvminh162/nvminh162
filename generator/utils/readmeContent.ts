@@ -132,19 +132,14 @@ export const readmeFooter = outdent({ trimLeadingNewline: false })`
 
   <table align="center">
     <tr border="none">
-      <!-- Stats left -->
-      <td width="50%" align="center">
-        <img src="https://streak-stats.demolab.com?user=nvminh162&theme=dracula&hide_border=true&short_numbers=true&date_format=M%20j%5B%2C%20Y%5D" alt="GitHubStreak" title="activityContribution"/>
-      </td>
-      <!-- Stats right -->
-      <td width="50%" align="center">
+      <td align="center">
         <img  align="center" src="https://github-readme-stats.anuraghazra1.vercel.app/api/top-langs/?username=nvminh162&theme=dracula&hide_border=false&no-bg=true&no-frame=true&langs_count=7"/>
       </td>
     </tr>
   </table>
 
   <div align="center">
-    <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=nvminh162&amp;theme=dracula" alt="GitHub contribution graph for nvminh162" width="100%" />
+    <img src="https://streak-stats.demolab.com?user=nvminh162&theme=dracula&hide_border=true&short_numbers=true&date_format=M%20j%5B%2C%20Y%5D" alt="GitHubStreak" title="activityContribution"/>
   </div>
 </details>
 
