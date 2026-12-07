@@ -1,4 +1,4 @@
-name: Daily profile commit
+name: Update README
 
 on:
   schedule:
