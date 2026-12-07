@@ -137,6 +137,10 @@
       </td>
     </tr>
   </table>
+
+  <div align="center">
+    <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=nvminh162&amp;theme=dracula" alt="GitHub contribution graph for nvminh162" width="100%" />
+  </div>
 </details>
 
 <details>
