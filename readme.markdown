@@ -66,9 +66,8 @@
   [999]: #
 </div>
 
-<h3 align="center">
-  <img src="https://github.com/nvminh162/nvminh162/blob/master/generator/utils/resources/handshake.gif?raw=true" width="40" height="30" style="margin-right: 10px;" alt=""> Contract:
-</h3>
+## <img src="https://github.com/nvminh162/nvminh162/blob/master/generator/utils/resources/handshake.gif?raw=true" width="40" height="30" style="margin-right: 10px;" alt=""> Contact:
+
 <p align="center">
   <a href="mailto:nvminh162@gmail.com" target="_blank">
     <img src="https://img.shields.io/badge/nvminh162%40gmail.com-%23EA4335?style=for-the-badge&logo=gmail&logoColor=%23fff&label=Email&labelColor=%23EA4335" alt="Email" />
@@ -111,7 +110,7 @@
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif">
 
-## <img src="https://github.com/nvminh162/nvminh162/blob/master/generator/utils/resources/stats.gif?raw=true" width="30" height="30" style="margin-right: 10px;"> Stats
+## <img src="https://github.com/nvminh162/nvminh162/blob/master/generator/utils/resources/stats.gif?raw=true" width="30" height="30" style="margin-right: 10px;"> Github Stats
 
 <table align="center">
   <tr>
