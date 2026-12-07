@@ -144,49 +144,7 @@ export const readmeFooter = outdent({ trimLeadingNewline: false })`
   </table>
 </details>
 
-<details>
-  <summary>
-
-  ## <img src="https://github.com/nvminh162/nvminh162/blob/master/generator/utils/resources/project.webp?raw=true" width="30" height="30" style="margin-right: 10px;"> Projects
-
-  </summary>
-  <!-- <div align="center">Updating ...</div> -->
-    <table align="center">
-    <tr border="none">
-      <!-- Col 1 -->
-      <td width="33.33%" align="center">
-        <a href="https://github.com/nvminh162/tourx-app">
-          <img align="center" src="https://github-readme-stats.vercel.app/api/pin/?username=nvminh162&repo=tourx-app&theme=dracula" />
-        </a>
-      </td>
-      <!-- Col 2 -->
-      <td width="33.34%" align="center">
-        <a href="https://github.com/NguyenNguyen0/HuongBien">
-          <img align="center" src="https://github-readme-stats.vercel.app/api/pin/?username=NguyenNguyen0&repo=HuongBien&theme=dracula" />
-        </a>
-      </td>
-      <!-- Col 3 -->
-      <td width="33.33%" align="center">
-        <a href="https://github.com/nvminh162/nvminh162.dev">
-          <img align="center" src="https://github-readme-stats.vercel.app/api/pin/?username=nvminh162&repo=nvminh162.dev&theme=dracula" />
-        </a>
-      </td>
-    </tr>
-  </table>
-</details>
-
 <h3 align="center">
   <img src="https://readme-typing-svg.herokuapp.com/?font=Righteous&size=25&center=true&vCenter=true&width=500&height=70&duration=1000&color=ff69b4&lines=Thanks+for+visiting!+✌️;+Shot+me+a+message+on+Linkedin!;I'm+always+down+to+collab+">
 </h3>
-
-<div align="center">
-
-  ![](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical)
-</div>
-
-<p align=right>
-  <a href="https://t.me/nvminh162" target="_blank">
-    <img src="https://img.shields.io/badge/by%20%40nvminh162-%23000?style=for-the-badge&logo=coursera&logoColor=%23fff&link=https%3A%2F%2Ft.me%2Fnvminh162" alt="Locket" />
-  </a>  
-</p>
 `;
