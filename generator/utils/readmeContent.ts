@@ -1,47 +1,10 @@
 import { outdent } from 'outdent';
 
 export const readmeHeader = outdent({ trimLeadingNewline: false })`
-<p align=center>
-  <img height="100" src="https://github.com/nvminh162/nvminh162/blob/master/generator/utils/resources/nvminh162.png?raw=true" alt="nvminh162">
-  </br>
-  <img src="https://readme-typing-svg.herokuapp.com/?font=Righteous&size=18&center=true&vCenter=true&width=500&height=50&duration=2000&color=ff69b4&lines=I'm+Nguyen+Van+Minh;+I'm+Paul+Nguyen;+Fullstack+Developer">  
+<p align="center">
+  <img src="https://readme-typing-svg.herokuapp.com/?font=Righteous&size=18&center=true&vCenter=true&width=500&height=50&duration=2000&color=ff69b4&lines=I'm+Nguyen+Van+Minh;+I'm+Paul+Nguyen;+Fullstack+Developer">
 </p>
 
-<details align=center>
-  <summary>
-    <strong>
-      <u>See more</u>
-    </strong>
-  </summary>
-  </br>
-  <table align="center">
-    <tr border="none">
-  <!-- Introduce left -->
-  <td width="50%" align="left">
-
-  \`\`\`
-  🏠 City: Go Vap, Ho Chi Minh
-
-  💼 Job Title: Fullstack Developer
-
-  🗣️ Languages: Vietnamese, English
-
-  🛠️ Specialization: Building applications
-
-  🤖 Interests: AI, code & problem-solving
-
-  ☕ Hobbies: Gym, Coffee & Photography
-
-  🎓 Education: Industrial University of Ho Chi Minh City (IUH) - GPA 3.3+
-  \`\`\`
-  </td>
-  <!-- Introduce right -->
-  <td width="50%" align="center">
-    <img src="https://github.com/nvminh162/nvminh162/blob/master/generator/utils/resources/nvminh162_coding.gif?raw=true" alt="nvminh162 coding" style="width: 100%;" />
-  </td>
-      </tr>
-  </table>
-</details>
 `;
 
 export const readmeFooter = outdent({ trimLeadingNewline: false })`
