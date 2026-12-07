@@ -2,7 +2,7 @@ name: Update README
 
 on:
   schedule:
-    - cron: '17 8 * * *'
+    - cron: '0 0 * * *'
       timezone: 'Asia/Ho_Chi_Minh'
   workflow_dispatch:
 
