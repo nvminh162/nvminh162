@@ -71,16 +71,18 @@ export const readmeFooter = outdent({ trimLeadingNewline: false })`
   [999]: #
 </div>
 
-### <img src="https://github.com/nvminh162/nvminh162/blob/master/generator/utils/resources/handshake.gif?raw=true" width="40" height="30" style="margin-right: 10px;"> Connect: \`@nvminh162\`
-<p align="left">
+<h3 align="center">
+  <img src="https://github.com/nvminh162/nvminh162/blob/master/generator/utils/resources/handshake.gif?raw=true" width="40" height="30" style="margin-right: 10px;" alt=""> Contract:
+</h3>
+<p align="center">
   <a href="mailto:nvminh162@gmail.com" target="_blank">
     <img src="https://img.shields.io/badge/nvminh162%40gmail.com-%23EA4335?style=for-the-badge&logo=gmail&logoColor=%23fff&label=Email&labelColor=%23EA4335" alt="Email" />
   </a>
   <a href="#">
     <img src="https://img.shields.io/badge/0353.999.798-%234495D1?style=for-the-badge&logo=linphone&logoColor=%23fff&label=Phone%20%2B84%20(VN)&labelColor=%234495D1" alt="Phone" />
   </a>
-  </br>
-  </br>
+  <br />
+  <br />
   <a href="https://www.facebook.com/nvminh162" target="_blank">
     <img src="https://img.shields.io/badge/Facebook-%230866FF?style=for-the-badge&logo=facebook" alt="Facebook" />
   </a>
@@ -93,14 +95,11 @@ export const readmeFooter = outdent({ trimLeadingNewline: false })`
   <a href="https://wa.me/84353999798" target="_blank">
     <img src="https://img.shields.io/badge/Whatsapp-%2325D366?style=for-the-badge&logo=whatsapp&logoColor=fff" alt="WhatsApp" />
   </a>
-  <a href="https://locket.cam/nvminh162" target="_blank">
-    <img src="https://img.shields.io/badge/Locket-%23B58A2E?style=for-the-badge&logo=iheartradio&logoColor=%23fff" alt="Locket" />
-  </a>
   <a href="https://www.tiktok.com/@nvminh162" target="_blank">
     <img src="https://img.shields.io/badge/Tiktok-%23000000?style=for-the-badge&logo=tiktok" alt="TikTok" />
   </a>
-  </br>
-  </br>
+  <br />
+  <br />
   <a href="https://www.linkedin.com/in/nvminh162" target="_blank">
     <img src="https://img.shields.io/badge/LinkedIn-%231769AA?style=for-the-badge&logo=inspire&logoColor=%23fff" alt="LinkedIn" />
   </a>
@@ -112,12 +111,6 @@ export const readmeFooter = outdent({ trimLeadingNewline: false })`
   </a>
   <a href="https://github.com/nvminh162" target="_blank">
     <img src="https://img.shields.io/badge/Github-%23181717?style=for-the-badge&logo=github" alt="GitHub" />
-  </a>
-  <a href="https://leetcode.com/u/nvminh162" target="_blank">
-    <img src="https://img.shields.io/badge/Leetcode-%23FFA116?style=for-the-badge&logo=leetcode&logoColor=%23fff" alt="LeetCode" />
-  </a>
-  <a href="https://codesandbox.io/u/nvminh162" target="_blank">
-    <img src="https://img.shields.io/badge/Codesandbox-%23151515?style=for-the-badge&logo=codesandbox" alt="CodeSandbox" />
   </a>
 </p>
 
