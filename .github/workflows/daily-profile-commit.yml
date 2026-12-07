@@ -33,5 +33,5 @@ jobs:
           gh repo clone "https://github.com/$GITHUB_REPOSITORY" profile -- --depth=1 --branch master
           git -C profile -c user.name=nvminh162 \
             -c user.email=121565657+nvminh162@users.noreply.github.com \
-            commit --allow-empty -m 'chore: daily profile commit'
+            commit --allow-empty -m 'update README'
           git -C profile push origin HEAD:refs/heads/master
