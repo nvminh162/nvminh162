@@ -115,9 +115,9 @@
 <table align="center">
   <tr>
     <td width="50%" align="center">
-      <img src="https://github-readme-stats.anuraghazra1.vercel.app/api?username=nvminh162&amp;show_icons=true&amp;theme=dracula" alt="GitHub Stats for nvminh162" />
-      <br />
       <img src="https://streak-stats.demolab.com?user=nvminh162&theme=dracula&hide_border=true&short_numbers=true&date_format=M%20j%5B%2C%20Y%5D" alt="GitHubStreak" title="activityContribution"/>
+      <br />
+      <img src="https://github-readme-stats.anuraghazra1.vercel.app/api?username=nvminh162&amp;show_icons=true&amp;theme=dracula" alt="GitHub Stats for nvminh162" />
     </td>
     <td width="50%" align="center">
       <img  align="center" src="https://github-readme-stats.anuraghazra1.vercel.app/api/top-langs/?username=nvminh162&theme=dracula&hide_border=false&no-bg=true&no-frame=true&langs_count=7"/>
