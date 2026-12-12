@@ -58,10 +58,19 @@ def main():
     italic = b64encode((fonts / "instrument-serif-italic.woff").read_bytes()).decode("ascii")
     banner = f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="412" viewBox="0 0 880 412" role="img" aria-labelledby="title">
   <title id="title">Nguyen Van Minh, Software Engineer</title>
+  <defs>
+    <linearGradient id="name-shine" gradientUnits="userSpaceOnUse" x1="45" y1="0" x2="430" y2="0" gradientTransform="translate(-265 0)">
+      <stop offset="36%" stop-color="#171817"/>
+      <stop offset="50%" stop-color="#3158ed"/>
+      <stop offset="64%" stop-color="#171817"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-265 0;265 0;265 0" keyTimes="0;.48;1" begin="0.5s" dur="5.5s" repeatCount="indefinite"/>
+    </linearGradient>
+  </defs>
   <style>
     @font-face {{ font-family: 'Instrument Serif'; font-style: normal; src: url(data:font/woff;base64,{regular}) format('woff'); }}
     @font-face {{ font-family: 'Instrument Serif'; font-style: italic; src: url(data:font/woff;base64,{italic}) format('woff'); }}
     @media (prefers-reduced-motion: no-preference) {{
+      .name-accent {{ fill: url(#name-shine); }}
       .portrait text {{ animation: appear 320ms ease-out both; }}
     }}
     @keyframes appear {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}
@@ -71,7 +80,7 @@ def main():
   <text x="80" y="58" fill="#4d555a" font-family="monospace" font-size="13" letter-spacing="1.7">SOFTWARE ENGINEER</text>
   <g fill="#171817" font-family="'Instrument Serif', Georgia, serif" font-size="112" letter-spacing="-1.6">
     <text x="45" y="171">Nguyen</text>
-    <text x="45" y="273" font-style="italic">Van Minh</text>
+    <text class="name-accent" x="45" y="273" font-style="italic">Van Minh</text>
   </g>
   <text x="48" y="328" fill="#3f4545" font-family="system-ui, sans-serif" font-size="18">
     <tspan x="48">I build full-stack apps with Spring Boot,</tspan>
