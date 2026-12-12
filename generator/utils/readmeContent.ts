@@ -2,7 +2,7 @@ import { outdent } from 'outdent';
 
 export const readmeHeader = outdent({ trimLeadingNewline: false })`
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com/?font=Righteous&size=18&center=true&vCenter=true&width=500&height=50&duration=2000&color=ff69b4&lines=I'm+Nguyen+Van+Minh;+I'm+Paul+Nguyen;+Fullstack+Developer">
+  <a href="https://nvminh162.id.vn/"><img src="./generator/banner/profile.svg" width="100%" alt="Nguyen Van Minh, Software Engineer. Visit nvminh162.id.vn"></a>
 </p>
 
 `;

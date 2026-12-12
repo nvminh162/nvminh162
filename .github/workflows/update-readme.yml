@@ -14,6 +14,20 @@ jobs:
     if: github.repository == 'nvminh162/nvminh162' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Render banner from GitHub avatar
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+        shell: bash
+        run: |
+          git clone --depth=1 --branch master "https://github.com/$GITHUB_REPOSITORY.git" profile
+          npm --prefix profile/generator ci --include=dev --no-audit --no-fund
+          npm --prefix profile/generator run generate-banner
+
       - name: Commit and push as nvminh162
         env:
           GH_TOKEN: ${{ secrets.PROFILE_PUSH_TOKEN }}
@@ -30,7 +44,7 @@ jobs:
           fi
 
           gh auth setup-git --hostname github.com
-          gh repo clone "https://github.com/$GITHUB_REPOSITORY" profile -- --depth=1 --branch master
+          git -C profile add -- generator/banner/profile.svg
           git -C profile -c user.name=nvminh162 \
             -c user.email=121565657+nvminh162@users.noreply.github.com \
             commit --allow-empty -m 'update README'
