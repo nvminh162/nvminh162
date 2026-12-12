@@ -14,7 +14,7 @@ COLUMNS, ROWS = 144, 84
 RAMP = " .:-=+*#%@"
 BANNER_COLORS = {
     "profile.svg": {
-        "background": "#f3f3f1",
+        "background": "none",
         "title": "#171817",
         "label": "#4d555a",
         "body": "#3f4545",
