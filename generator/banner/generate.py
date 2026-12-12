@@ -11,6 +11,8 @@ AVATAR_URL = "https://avatars.githubusercontent.com/u/121565657?v=4"
 BANNER_DIR = Path(__file__).resolve().parent
 MAX_AVATAR_BYTES = 2_000_000
 COLUMNS, ROWS = 144, 84
+BANNER_PORTRAIT_SIZE = (302, 270)
+TERMINAL_PORTRAIT_SIZE = (544, 504)
 RAMP = " .:-=+*#%@"
 BANNER_COLORS = {
     "profile.svg": {
@@ -34,13 +36,10 @@ BANNER_COLORS = {
 }
 
 
-def avatar_rows(avatar):
-    width, height = avatar.size
-    size = max(1, round(min(width, height) * 0.50))
-    left = (width - size) // 2
-    top = round((height - size) * 0.12)
-    crop = avatar.crop((left, top, left + size, top + size)).convert("RGBA")
-    gray = Image.alpha_composite(Image.new("RGBA", crop.size, "white"), crop).convert("L")
+def avatar_rows(avatar, frame_size):
+    rgba = ImageOps.exif_transpose(avatar).convert("RGBA")
+    gray = Image.alpha_composite(Image.new("RGBA", rgba.size, "white"), rgba).convert("L")
+    gray = ImageOps.pad(gray, frame_size, method=Image.Resampling.LANCZOS, color=255)
     detailed = ImageOps.autocontrast(gray, cutoff=1).filter(
         ImageFilter.UnsharpMask(radius=1.5, percent=140, threshold=3)
     )
@@ -57,8 +56,9 @@ def avatar_rows(avatar):
 
 
 def render_banner_portrait(rows):
+    width, height = BANNER_PORTRAIT_SIZE
     return "\n".join(
-        f'<text x="534" y="{39 + index * 3.22:.2f}" textLength="302" '
+        f'<text x="534" y="{39 + index * height / ROWS:.2f}" textLength="{width}" '
         f'lengthAdjust="spacingAndGlyphs" xml:space="preserve" '
         f'style="--portrait-row:{index}">{text}</text>'
         for index, text in enumerate(rows)
@@ -66,10 +66,11 @@ def render_banner_portrait(rows):
 
 
 def render_terminal_portrait(rows):
-    row_ms, line_height = 64, 6
+    width, height = TERMINAL_PORTRAIT_SIZE
+    row_ms, line_height = 64, height // ROWS
     total_ms = len(rows) * row_ms
     portrait = "\n".join(
-        f'    <text class="row" x="48" y="{65 + index * line_height}" textLength="544" '
+        f'    <text class="row" x="48" y="{65 + index * line_height}" textLength="{width}" '
         f'lengthAdjust="spacingAndGlyphs" xml:space="preserve" '
         f'style="animation-delay:{index * row_ms}ms">{text}</text>'
         for index, text in enumerate(rows)
@@ -89,7 +90,7 @@ def render_terminal_portrait(rows):
     }}
     @keyframes print {{ from {{ clip-path: inset(0 100% 0 0) fill-box; }} to {{ clip-path: inset(0) fill-box; }} }}
     @keyframes next-line {{ from {{ opacity: 1; }} to {{ opacity: 1; transform: translateY({len(rows) * line_height}px); }} }}
-    @keyframes scan-line {{ to {{ transform: translateX(544px); }} }}
+    @keyframes scan-line {{ to {{ transform: translateX({width}px); }} }}
     @keyframes hide-cursor {{ to {{ opacity: 0; }} }}
     @keyframes blink {{ 50% {{ opacity: 0; }} }}
   </style>
@@ -124,7 +125,8 @@ def main():
     with Image.open(BytesIO(data)) as avatar:
         if avatar.width * avatar.height > 2_000_000:
             raise ValueError("GitHub avatar exceeds 2 million pixels")
-        rows = avatar_rows(avatar)
+        frame_size = TERMINAL_PORTRAIT_SIZE if args.terminal else BANNER_PORTRAIT_SIZE
+        rows = avatar_rows(avatar, frame_size)
 
     if args.terminal:
         terminal = render_terminal_portrait(rows)
