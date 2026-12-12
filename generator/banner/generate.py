@@ -13,7 +13,7 @@ COLUMNS, ROWS = 144, 84
 RAMP = " .:-=+*#%@"
 
 
-def render_portrait(avatar):
+def avatar_rows(avatar):
     width, height = avatar.size
     size = max(1, round(min(width, height) * 0.50))
     left = (width - size) // 2
@@ -29,16 +29,64 @@ def render_portrait(avatar):
         for level in range(256)
     ]
 
-    lines = []
-    for index in range(ROWS):
-        row = grid[index * COLUMNS : (index + 1) * COLUMNS]
-        text = "".join(glyphs[level] for level in row)
-        lines.append(
-            f'<text x="534" y="{39 + index * 3.22:.2f}" textLength="302" '
-            f'lengthAdjust="spacingAndGlyphs" xml:space="preserve" '
-            f'style="animation-delay:{index * 0.011:.3f}s">{text}</text>'
-        )
-    return "\n".join(lines)
+    return [
+        "".join(glyphs[level] for level in grid[start : start + COLUMNS])
+        for start in range(0, len(grid), COLUMNS)
+    ]
+
+
+def render_banner_portrait(rows):
+    return "\n".join(
+        f'<text x="534" y="{39 + index * 3.22:.2f}" textLength="302" '
+        f'lengthAdjust="spacingAndGlyphs" xml:space="preserve" '
+        f'style="animation-delay:{index * 0.011:.3f}s">{text}</text>'
+        for index, text in enumerate(rows)
+    )
+
+
+def render_terminal_portrait(rows):
+    row_ms, line_height = 64, 6
+    total_ms = len(rows) * row_ms
+    portrait = "\n".join(
+        f'    <text class="row" x="48" y="{65 + index * line_height}" textLength="544" '
+        f'lengthAdjust="spacingAndGlyphs" xml:space="preserve" '
+        f'style="animation-delay:{index * row_ms}ms">{text}</text>'
+        for index, text in enumerate(rows)
+    )
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="640" height="618" viewBox="0 0 640 618" role="img" aria-labelledby="title">
+  <title id="title">ASCII portrait of Nguyen Van Minh</title>
+  <style>
+    .print-cursor {{ opacity: 0; }}
+    @media (prefers-reduced-motion: no-preference) {{
+      .row {{ animation: print {row_ms}ms linear both; }}
+      .print-cursor {{
+        animation: next-line {total_ms}ms steps({len(rows)}, end) both,
+                   hide-cursor 0s {total_ms}ms forwards;
+      }}
+      .print-cursor rect {{ animation: scan-line {row_ms}ms linear {len(rows)}; }}
+      .prompt-cursor {{ animation: blink 1.1s step-end infinite; }}
+    }}
+    @keyframes print {{ from {{ clip-path: inset(0 100% 0 0) fill-box; }} to {{ clip-path: inset(0) fill-box; }} }}
+    @keyframes next-line {{ from {{ opacity: 1; }} to {{ opacity: 1; transform: translateY({len(rows) * line_height}px); }} }}
+    @keyframes scan-line {{ to {{ transform: translateX(544px); }} }}
+    @keyframes hide-cursor {{ to {{ opacity: 0; }} }}
+    @keyframes blink {{ 50% {{ opacity: 0; }} }}
+  </style>
+  <rect width="640" height="618" rx="14" fill="#101820"/>
+  <rect x=".5" y=".5" width="639" height="617" rx="13.5" fill="none" stroke="#2f414e"/>
+  <path d="M1 42h638M1 578h638" stroke="#2f414e"/>
+  <g font-family="Consolas, 'DejaVu Sans Mono', monospace">
+    <text x="22" y="26" fill="#80d8c1" font-size="13">&gt;_</text>
+    <text x="48" y="26" fill="#a6b9c7" font-size="13">nvminh162@github ~ / avatar</text>
+    <g fill="#c9d8e2" font-size="6.15">
+{portrait}
+    </g>
+    <g class="print-cursor"><rect x="48" y="59" width="4" height="6" fill="#80d8c1"/></g>
+    <text x="22" y="602" fill="#dce7ee" font-size="13"><tspan fill="#80d8c1">$ whoami</tspan>  Nguyen Van Minh</text>
+    <rect class="prompt-cursor" x="220" y="592" width="7" height="12" rx="1" fill="#80d8c1"/>
+  </g>
+</svg>
+'''
 
 
 def main():
@@ -51,8 +99,10 @@ def main():
     with Image.open(BytesIO(data)) as avatar:
         if avatar.width * avatar.height > 2_000_000:
             raise ValueError("GitHub avatar exceeds 2 million pixels")
-        portrait = render_portrait(avatar)
+        rows = avatar_rows(avatar)
 
+    portrait = render_banner_portrait(rows)
+    terminal = render_terminal_portrait(rows)
     fonts = BANNER_DIR / "fonts"
     regular = b64encode((fonts / "instrument-serif.woff").read_bytes()).decode("ascii")
     italic = b64encode((fonts / "instrument-serif-italic.woff").read_bytes()).decode("ascii")
@@ -93,6 +143,7 @@ def main():
 </svg>
 '''
     (BANNER_DIR / "profile.svg").write_text(banner, encoding="utf-8", newline="\n")
+    (BANNER_DIR / "avatar-ascii.svg").write_text(terminal, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
