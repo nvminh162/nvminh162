@@ -11,8 +11,9 @@ AVATAR_URL = "https://avatars.githubusercontent.com/u/121565657?v=4"
 BANNER_DIR = Path(__file__).resolve().parent
 MAX_AVATAR_BYTES = 2_000_000
 COLUMNS, ROWS = 144, 84
-BANNER_PORTRAIT_SIZE = (302, 270)
+BANNER_PORTRAIT_SIZE = (420, 408)
 TERMINAL_PORTRAIT_SIZE = (544, 504)
+WHITE_CUTOFF = 235
 RAMP = " .:-=+*#%@"
 BANNER_COLORS = {
     "profile.svg": {
@@ -36,16 +37,20 @@ BANNER_COLORS = {
 }
 
 
-def avatar_rows(avatar, frame_size):
+def avatar_rows(avatar, frame_size, *, trim_background=False):
     rgba = ImageOps.exif_transpose(avatar).convert("RGBA")
     gray = Image.alpha_composite(Image.new("RGBA", rgba.size, "white"), rgba).convert("L")
+    if trim_background:
+        box = gray.point(lambda level: 255 if level < WHITE_CUTOFF else 0).getbbox()
+        if box:
+            gray = gray.crop(box)
     gray = ImageOps.pad(gray, frame_size, method=Image.Resampling.LANCZOS, color=255)
     detailed = ImageOps.autocontrast(gray, cutoff=1).filter(
         ImageFilter.UnsharpMask(radius=1.5, percent=140, threshold=3)
     )
     grid = detailed.resize((COLUMNS, ROWS), Image.Resampling.LANCZOS).tobytes()
     glyphs = [
-        RAMP[round(max(0, 1 - level / 235) * (len(RAMP) - 1))]
+        RAMP[round(max(0, 1 - level / WHITE_CUTOFF) * (len(RAMP) - 1))]
         for level in range(256)
     ]
 
@@ -58,7 +63,7 @@ def avatar_rows(avatar, frame_size):
 def render_banner_portrait(rows):
     width, height = BANNER_PORTRAIT_SIZE
     return "\n".join(
-        f'<text x="534" y="{39 + index * height / ROWS:.2f}" textLength="{width}" '
+        f'<text x="450" y="{6 + index * height / ROWS:.2f}" textLength="{width}" '
         f'lengthAdjust="spacingAndGlyphs" xml:space="preserve" '
         f'style="--portrait-row:{index}">{text}</text>'
         for index, text in enumerate(rows)
@@ -126,7 +131,7 @@ def main():
         if avatar.width * avatar.height > 2_000_000:
             raise ValueError("GitHub avatar exceeds 2 million pixels")
         frame_size = TERMINAL_PORTRAIT_SIZE if args.terminal else BANNER_PORTRAIT_SIZE
-        rows = avatar_rows(avatar, frame_size)
+        rows = avatar_rows(avatar, frame_size, trim_background=not args.terminal)
 
     if args.terminal:
         terminal = render_terminal_portrait(rows)
@@ -177,7 +182,7 @@ def main():
     <tspan x="48" dy="25">Node.js, NestJS, React, and Next.js.</tspan>
   </text>
   <text x="48" y="383" fill="{colors['accent']}" font-family="monospace" font-size="15">nvminh162.id.vn &#8599;</text>
-  <g class="portrait" transform="translate(0 36)" fill="{colors['portrait']}" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="3.6">
+  <g class="portrait" fill="{colors['portrait']}" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="5.4">
 {portrait}
   </g>
 </svg>
