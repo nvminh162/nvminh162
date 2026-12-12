@@ -2,7 +2,10 @@ import { outdent } from 'outdent';
 
 export const readmeHeader = outdent({ trimLeadingNewline: false })`
 <p align="center">
-  <a href="https://nvminh162.id.vn/"><img src="./generator/banner/profile.svg" width="100%" alt="Nguyen Van Minh, Software Engineer. Visit nvminh162.id.vn"></a>
+  <a href="https://nvminh162.id.vn/"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./generator/banner/profile-dark.svg">
+    <img src="./generator/banner/profile.svg" width="100%" alt="Nguyen Van Minh, Software Engineer. Visit nvminh162.id.vn">
+  </picture></a>
 </p>
 
 `;

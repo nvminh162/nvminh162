@@ -12,6 +12,26 @@ BANNER_DIR = Path(__file__).resolve().parent
 MAX_AVATAR_BYTES = 2_000_000
 COLUMNS, ROWS = 144, 84
 RAMP = " .:-=+*#%@"
+BANNER_COLORS = {
+    "profile.svg": {
+        "background": "#f3f3f1",
+        "title": "#171817",
+        "label": "#4d555a",
+        "body": "#3f4545",
+        "accent": "#325b6b",
+        "portrait": "#313533",
+        "highlight": "#3158ed",
+    },
+    "profile-dark.svg": {
+        "background": "#0c1117",
+        "title": "#f0f6fc",
+        "label": "#a5b1bd",
+        "body": "#c9d1d9",
+        "accent": "#8bbffd",
+        "portrait": "#c9d1d9",
+        "highlight": "#58a6ff",
+    },
+}
 
 
 def avatar_rows(avatar):
@@ -115,13 +135,14 @@ def main():
     fonts = BANNER_DIR / "fonts"
     regular = b64encode((fonts / "instrument-serif.woff").read_bytes()).decode("ascii")
     italic = b64encode((fonts / "instrument-serif-italic.woff").read_bytes()).decode("ascii")
-    banner = f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="412" viewBox="0 0 880 412" role="img" aria-labelledby="title">
+    for filename, colors in BANNER_COLORS.items():
+        banner = f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="412" viewBox="0 0 880 412" role="img" aria-labelledby="title">
   <title id="title">Nguyen Van Minh, Software Engineer</title>
   <defs>
     <linearGradient id="name-shine" gradientUnits="userSpaceOnUse" x1="45" y1="0" x2="430" y2="0" gradientTransform="translate(-265 0)">
-      <stop offset="36%" stop-color="#171817"/>
-      <stop offset="50%" stop-color="#3158ed"/>
-      <stop offset="64%" stop-color="#171817"/>
+      <stop offset="36%" stop-color="{colors['title']}"/>
+      <stop offset="50%" stop-color="{colors['highlight']}"/>
+      <stop offset="64%" stop-color="{colors['title']}"/>
       <animateTransform attributeName="gradientTransform" type="translate" values="-265 0;265 0;265 0" keyTimes="0;.48;1" begin="0.5s" dur="5.5s" repeatCount="indefinite"/>
     </linearGradient>
   </defs>
@@ -134,24 +155,24 @@ def main():
     }}
     @keyframes appear {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}
   </style>
-  <rect width="880" height="412" rx="16" fill="#f3f3f1"/>
-  <path d="M48 54h20" stroke="#325b6b" stroke-width="2" stroke-linecap="round"/>
-  <text x="80" y="58" fill="#4d555a" font-family="monospace" font-size="13" letter-spacing="1.7">SOFTWARE ENGINEER</text>
-  <g fill="#171817" font-family="'Instrument Serif', Georgia, serif" font-size="112" letter-spacing="-1.6">
+  <rect width="880" height="412" rx="16" fill="{colors['background']}"/>
+  <path d="M48 54h20" stroke="{colors['accent']}" stroke-width="2" stroke-linecap="round"/>
+  <text x="80" y="58" fill="{colors['label']}" font-family="monospace" font-size="13" letter-spacing="1.7">SOFTWARE ENGINEER</text>
+  <g fill="{colors['title']}" font-family="'Instrument Serif', Georgia, serif" font-size="112" letter-spacing="-1.6">
     <text x="45" y="171">Nguyen</text>
     <text class="name-accent" x="45" y="273" font-style="italic">Van Minh</text>
   </g>
-  <text x="48" y="328" fill="#3f4545" font-family="system-ui, sans-serif" font-size="18">
+  <text x="48" y="328" fill="{colors['body']}" font-family="system-ui, sans-serif" font-size="18">
     <tspan x="48">I build full-stack apps with Spring Boot,</tspan>
     <tspan x="48" dy="25">Node.js, NestJS, React, and Next.js.</tspan>
   </text>
-  <text x="48" y="383" fill="#325b6b" font-family="monospace" font-size="15">nvminh162.id.vn &#8599;</text>
-  <g class="portrait" transform="translate(0 36)" fill="#313533" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="3.6">
+  <text x="48" y="383" fill="{colors['accent']}" font-family="monospace" font-size="15">nvminh162.id.vn &#8599;</text>
+  <g class="portrait" transform="translate(0 36)" fill="{colors['portrait']}" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="3.6">
 {portrait}
   </g>
 </svg>
 '''
-    (BANNER_DIR / "profile.svg").write_text(banner, encoding="utf-8", newline="\n")
+        (BANNER_DIR / filename).write_text(banner, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

@@ -33,7 +33,7 @@ jobs:
       - name: Commit and push with GitHub Actions
         shell: bash
         run: |
-          git add -- generator/banner/profile.svg
+          git add -- generator/banner/profile.svg generator/banner/profile-dark.svg
           git -c user.name='github-actions[bot]' \
             -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit --allow-empty --author='nvminh162 <121565657+nvminh162@users.noreply.github.com>' -m 'update README'
