@@ -2,7 +2,7 @@ name: Update README
 
 on:
   schedule:
-    - cron: '7 */4 * * *'
+    - cron: '2 16 * * *'
       timezone: 'Asia/Ho_Chi_Minh'
   workflow_dispatch:
 
@@ -13,7 +13,13 @@ jobs:
   commit:
     if: github.repository == 'nvminh162/nvminh162' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: master
+
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
@@ -21,28 +27,14 @@ jobs:
       - name: Render banner from GitHub avatar
         shell: bash
         run: |
-          git clone --depth=1 --branch master "https://github.com/$GITHUB_REPOSITORY.git" profile
-          python -m pip install -r profile/generator/banner/requirements.txt
-          python profile/generator/banner/generate.py
+          python -m pip install -r generator/banner/requirements.txt
+          python generator/banner/generate.py
 
-      - name: Commit and push as nvminh162
-        env:
-          GH_TOKEN: ${{ secrets.PROFILE_PUSH_TOKEN }}
+      - name: Commit and push with GitHub Actions
         shell: bash
         run: |
-          if [[ -z "$GH_TOKEN" ]]; then
-            echo '::notice::Add the PROFILE_PUSH_TOKEN repository secret to enable daily commits.'
-            exit 0
-          fi
-
-          if [[ "$(gh api user --jq .login)" != nvminh162 ]]; then
-            echo '::error::PROFILE_PUSH_TOKEN must authenticate as nvminh162.'
-            exit 1
-          fi
-
-          gh auth setup-git --hostname github.com
-          git -C profile add -- generator/banner/profile.svg
-          git -C profile -c user.name=nvminh162 \
-            -c user.email=121565657+nvminh162@users.noreply.github.com \
-            commit --allow-empty -m 'update README'
-          git -C profile push origin HEAD:refs/heads/master
+          git add -- generator/banner/profile.svg
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit --allow-empty --author='nvminh162 <121565657+nvminh162@users.noreply.github.com>' -m 'update README'
+          git push origin HEAD:refs/heads/master
