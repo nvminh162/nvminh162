@@ -14,19 +14,16 @@ jobs:
     if: github.repository == 'nvminh162/nvminh162' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-python@v6
         with:
-          node-version: '24'
-          package-manager-cache: false
+          python-version: '3.13'
 
       - name: Render banner from GitHub avatar
-        env:
-          PUPPETEER_SKIP_DOWNLOAD: 'true'
         shell: bash
         run: |
           git clone --depth=1 --branch master "https://github.com/$GITHUB_REPOSITORY.git" profile
-          npm --prefix profile/generator ci --include=dev --no-audit --no-fund
-          npm --prefix profile/generator run generate-banner
+          python -m pip install -r profile/generator/banner/requirements.txt
+          python profile/generator/banner/generate.py
 
       - name: Commit and push as nvminh162
         env:
