@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Render banner and ASCII portrait from GitHub avatar
+      - name: Render banner from GitHub avatar
         shell: bash
         run: |
           git clone --depth=1 --branch master "https://github.com/$GITHUB_REPOSITORY.git" profile
@@ -41,7 +41,7 @@ jobs:
           fi
 
           gh auth setup-git --hostname github.com
-          git -C profile add -- generator/banner/profile.svg generator/banner/avatar-ascii.svg
+          git -C profile add -- generator/banner/profile.svg
           git -C profile -c user.name=nvminh162 \
             -c user.email=121565657+nvminh162@users.noreply.github.com \
             commit --allow-empty -m 'update README'

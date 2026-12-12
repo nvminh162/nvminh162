@@ -1,3 +1,4 @@
+from argparse import ArgumentParser
 from base64 import b64encode
 from io import BytesIO
 from pathlib import Path
@@ -90,6 +91,10 @@ def render_terminal_portrait(rows):
 
 
 def main():
+    parser = ArgumentParser(description="Render the GitHub profile banner")
+    parser.add_argument("--terminal", action="store_true", help="Render the standalone ASCII portrait")
+    args = parser.parse_args()
+
     with urlopen(AVATAR_URL, timeout=15) as response:
         data = response.read(MAX_AVATAR_BYTES + 1)
         content_type = response.headers.get_content_type()
@@ -101,8 +106,12 @@ def main():
             raise ValueError("GitHub avatar exceeds 2 million pixels")
         rows = avatar_rows(avatar)
 
+    if args.terminal:
+        terminal = render_terminal_portrait(rows)
+        (BANNER_DIR / "avatar-ascii.svg").write_text(terminal, encoding="utf-8", newline="\n")
+        return
+
     portrait = render_banner_portrait(rows)
-    terminal = render_terminal_portrait(rows)
     fonts = BANNER_DIR / "fonts"
     regular = b64encode((fonts / "instrument-serif.woff").read_bytes()).decode("ascii")
     italic = b64encode((fonts / "instrument-serif-italic.woff").read_bytes()).decode("ascii")
@@ -143,7 +152,6 @@ def main():
 </svg>
 '''
     (BANNER_DIR / "profile.svg").write_text(banner, encoding="utf-8", newline="\n")
-    (BANNER_DIR / "avatar-ascii.svg").write_text(terminal, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
