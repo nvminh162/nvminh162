@@ -60,7 +60,7 @@ def render_banner_portrait(rows):
     return "\n".join(
         f'<text x="534" y="{39 + index * 3.22:.2f}" textLength="302" '
         f'lengthAdjust="spacingAndGlyphs" xml:space="preserve" '
-        f'style="animation-delay:{index * 0.011:.3f}s">{text}</text>'
+        f'style="--portrait-row:{index}">{text}</text>'
         for index, text in enumerate(rows)
     )
 
@@ -149,11 +149,19 @@ def main():
   <style>
     @font-face {{ font-family: 'Instrument Serif'; font-style: normal; src: url(data:font/woff;base64,{regular}) format('woff'); }}
     @font-face {{ font-family: 'Instrument Serif'; font-style: italic; src: url(data:font/woff;base64,{italic}) format('woff'); }}
+    @property --printed-rows {{ syntax: '&lt;number&gt;'; inherits: true; initial-value: {ROWS}; }}
     @media (prefers-reduced-motion: no-preference) {{
       .name-accent {{ fill: url(#name-shine); }}
-      .portrait text {{ animation: appear 320ms ease-out both; }}
+      .portrait {{ animation: print-portrait 8.5s linear infinite; }}
+      .portrait text {{
+        clip-path: inset(0 calc(100% * (1 - clamp(0, var(--printed-rows, {ROWS}) - var(--portrait-row), 1))) 0 0) fill-box;
+      }}
     }}
-    @keyframes appear {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}
+    @keyframes print-portrait {{
+      from {{ --printed-rows: 0; opacity: 1; }}
+      60%, 94% {{ --printed-rows: {ROWS}; opacity: 1; }}
+      to {{ --printed-rows: {ROWS}; opacity: 0; }}
+    }}
   </style>
   <rect width="880" height="412" rx="16" fill="{colors['background']}"/>
   <path d="M48 54h20" stroke="{colors['accent']}" stroke-width="2" stroke-linecap="round"/>
