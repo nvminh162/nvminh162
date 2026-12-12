@@ -9,8 +9,6 @@ export const readmeHeader = outdent({ trimLeadingNewline: false })`
 
 export const readmeFooter = outdent({ trimLeadingNewline: false })`
 
-## <img src="https://github.com/nvminh162/nvminh162/blob/master/generator/utils/resources/stats.gif?raw=true" width="30" height="30" style="margin-right: 10px;"> Github Stats
-
 <table align="center">
   <tr>
     <td width="50%" align="center">
