@@ -25,8 +25,8 @@ export const readmeFooter = outdent({ trimLeadingNewline: false })`
   </tr>
 </table>
 
-<p align="right">
-  <img align="left" width="55%" src="https://readme-typing-svg.herokuapp.com/?font=Righteous&amp;size=25&amp;center=false&amp;vCenter=true&amp;width=500&amp;height=36&amp;duration=1000&amp;color=ff69b4&amp;lines=Thanks+for+visiting!+✌️;+Shot+me+a+message+on+Linkedin!;I'm+always+down+to+collab+" alt="Thanks for visiting!">
+<p align="left">
+  <img align="right" width="55%" src="https://readme-typing-svg.herokuapp.com/?font=Righteous&amp;size=25&amp;center=false&amp;vCenter=true&amp;width=500&amp;height=36&amp;duration=1000&amp;color=ff69b4&amp;lines=Thanks+for+visiting!+✌️;+Shot+me+a+message+on+Linkedin!;I'm+always+down+to+collab+" alt="Thanks for visiting!">
   <a href="https://github.com/nvminh162/nvminh162"><img src="https://komarev.com/ghpvc/?username=nvminh162&amp;color=ff69b4" alt="Profile views"></a>
   <a href="https://github.com/nvminh162/nvminh162/blob/master/LICENSE"><img src="https://custom-icon-badges.demolab.com/github/license/denvercoder1/custom-icon-badges?logo=law2&amp;color=ff69b4" alt="License"></a>
   <a href="https://github.com/sponsors/nvminh162"><img src="https://img.shields.io/static/v1?label=Sponsor&amp;message=%E2%9D%A4&amp;logo=GitHub&amp;color=ff69b4" alt="Sponsor"></a>
