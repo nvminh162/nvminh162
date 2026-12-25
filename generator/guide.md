@@ -18,9 +18,9 @@ Export the light frame with a transparent background. That lets GitHub's page ba
 - [`./data/image-config.json`](./data/image-config.json): The configuration stored as a JSON file which specifies the sections of the image which open up a link when clicked
 - [`./scripts/generate-readme.ts`](./scripts/generate-readme.ts): The entrypoint to code which generates the `readme.markdown` file
 
-## Updating About me
+## Updating the CV
 
-Replace the PDF at `cvFilepath` in [`./data/image-config.json`](./data/image-config.json), or update that path to point to a different PDF. Run the generator after editing. It uses the first page for the light and dark previews and links both to the full PDF. Keep the About me frame empty in both Figma exports so the generator can fill it.
+The generator fetches `cvSource` from [image-config.json](./data/image-config.json) on each build. It renders page one for both themes and links to the full PDF at `cvUrl`. Keep the CV frame empty in both Figma exports. The scheduled workflow runs `npm run generate-readme -- --cv-only` every six hours to refresh both previews without launching Chrome. A failed download leaves the published previews intact.
 
 ## Figma:
 https://www.figma.com/design/mAhC9aWFjHdDYeIrQPLAFb/nvminh162?node-id=0-1&t=xzfYMIS53e8MQHTb-1

@@ -30,11 +30,12 @@ export async function generateReadmeMarkdownFile({
 	const getImagePieceSrc = ({ filepath, imgSrc }: ImagePiece, theme: 'light' | 'dark') => {
 		const override = imgSrc && imageOverrides[imgSrc]?.[theme];
 		const filename = override ? path.basename(override) : imgSrc ?? path.basename(filepath);
+		if (imgSrc === '${CV_PDF_SRC}') return `./generator/generated/${filename}`;
 		return `${pagesUrl}generated/${filename}`;
 	};
 
 	const getImgWidth = (width: number) => `${(width / imageWidth) * 100}%`;
-	const cvUrl = new URL(imageConfig.cvFilepath, pagesUrl).href;
+	const { cvUrl } = imageConfig;
 
 	const readme = readmeHeader + zip(lightModeImagePieces, darkModeImagePieces).map(
 		([lightModeImagePiece, darkModeImagePiece]) => {
@@ -63,7 +64,10 @@ export async function generateReadmeMarkdownFile({
 }
 
 export async function convertCvPdfToImages({ width, height }: Pick<ImagePiece, 'width' | 'height'>) {
-	const pdf = await fs.promises.readFile(path.join(monorepoDirpath, imageConfig.cvFilepath));
+	const response = await fetch(imageConfig.cvSource, { signal: AbortSignal.timeout(15000) });
+	if (!response.ok) throw new Error(`CV download failed (HTTP ${response.status})`);
+	const pdf = Buffer.from(await response.arrayBuffer());
+	if (pdf.toString('ascii', 0, 5) !== '%PDF-') throw new Error('Invalid CV PDF');
 	const library = await PDFiumLibrary.init();
 	let document: PDFiumDocument | undefined;
 	try {
@@ -79,7 +83,7 @@ export async function convertCvPdfToImages({ width, height }: Pick<ImagePiece, '
 				.extend({ top: 2, bottom: 2, left: 2, right: 2, background: border })
 				.png()
 				.toBuffer();
-			const filepath = path.join(monorepoDirpath, 'generated', `cv-${theme}.${await hash(buffer)}.png`);
+			const filepath = path.join(monorepoDirpath, 'generated', `cv-${theme}.png`);
 			await fs.promises.writeFile(filepath, buffer);
 			return filepath;
 		}));

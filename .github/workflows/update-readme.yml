@@ -30,10 +30,25 @@ jobs:
           python -m pip install -r generator/banner/requirements.txt
           python generator/banner/generate.py
 
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: generator/package-lock.json
+
+      - name: Render CV previews from the public LaTeX PDF
+        working-directory: generator
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+        run: |
+          npm ci
+          npm run generate-readme -- --cv-only
+
       - name: Commit and push with GitHub Actions
         shell: bash
         run: |
           git add -- generator/banner/profile.svg generator/banner/profile-dark.svg
+          git add -- generator/generated/cv-light.png generator/generated/cv-dark.png
           git -c user.name='github-actions[bot]' \
             -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit --allow-empty --author='nvminh162 <121565657+nvminh162@users.noreply.github.com>' -m 'update README'

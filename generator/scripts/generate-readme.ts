@@ -33,18 +33,10 @@ const spinner = ora('Generating README images...').start();
 
 await fs.promises.mkdir(path.join(monorepoDirpath, 'generated'), { recursive: true });
 
-const [
-	lightModeImagePieces,
-	darkModeImagePieces,
-	lightModeReadmeMdImageFilepath,
-	darkModeReadmeMdImageFilepath,
-] = await Promise
-	.all([
-		generateImagePieces({ imageFilepath: lightModeImageFilepath }),
-		generateImagePieces({ imageFilepath: darkModeImageFilepath }),
-		convertReadmeMdToImage({ imageWidth, imageHeight, theme: 'light' }),
-		convertReadmeMdToImage({ imageWidth, imageHeight, theme: 'dark' }),
-	]);
+const [lightModeImagePieces, darkModeImagePieces] = await Promise.all([
+	generateImagePieces({ imageFilepath: lightModeImageFilepath }),
+	generateImagePieces({ imageFilepath: darkModeImageFilepath }),
+]);
 
 const cvImageSrc = '${CV_PDF_SRC}';
 const [lightCvFrame, darkCvFrame] = [lightModeImagePieces, darkModeImagePieces].map(
@@ -56,6 +48,15 @@ assert(
 	'About me frames must have the same size in both themes',
 );
 const cvImages = await convertCvPdfToImages(lightCvFrame);
+if (process.argv.includes('--cv-only')) {
+	spinner.succeed('CV previews generated!');
+	process.exit(0);
+}
+
+const [lightModeReadmeMdImageFilepath, darkModeReadmeMdImageFilepath] = await Promise.all([
+	convertReadmeMdToImage({ imageWidth, imageHeight, theme: 'light' }),
+	convertReadmeMdToImage({ imageWidth, imageHeight, theme: 'dark' }),
+]);
 
 spinner.text = 'Generating README...';
 
